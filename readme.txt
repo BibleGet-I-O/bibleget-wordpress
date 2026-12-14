@@ -78,9 +78,9 @@ _________
 
 = How do I formulate a Bible citation? =
 The `query` parameter must contain a Bible reference formulated according to the standard notation for Bible citations (see [Bible citation](http://en.wikipedia.org/wiki/Bible_citation "http://en.wikipedia.org/wiki/Bible_citation") on Wikipedia).
-Two different notations can be used, the English (Chicago Manual of Style) notation and the International style notation.
+Two different notations can be used: colon notation (e.g. “Jn 3:16,18”, as in the Chicago Manual of Style) and comma notation (e.g. “Jn 3,16.18”, the international style).
 
-**ENGLISH NOTATION:**
+**COLON NOTATION:**
 
   * “:” is the chapter – verse separator. “15:5” means “chapter 15, verse 5”.
 
@@ -94,15 +94,15 @@ Two different notations can be used, the English (Chicago Manual of Style) notat
 
   * “;” is the separator between one query and another. “15:5-7;16:3-9,11-13” means “chapter 15, verses 5 to 7; then chapter 16, verses 3 to 9 and verses 11 to 13”.
 
-**INTERNATIONAL NOTATION:**
+**COMMA NOTATION:**
 
   * “,” is the chapter - verse separator. “15,5” means “chapter 15, verse 5”.
    
-  * “-” same as English notation
+  * “-” same as colon notation
    
   * “.” is the separator between one verse and another. “15,5.7.9” means “chapter 15,verse 5 then verse 7 then verse 9”.
    
-  * “;” same as English notation
+  * “;” same as colon notation
    
 Either notation can be used, however they cannot be mixed within the same query.
 

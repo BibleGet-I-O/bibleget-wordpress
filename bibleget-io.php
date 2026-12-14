@@ -967,8 +967,8 @@ function bibleget_query_clean( $query ) {
 	$query = str_replace( ' ', '', $query );
 
 	if ( strpos( $query, ':' ) && strpos( $query, '.' ) ) {
-		return __( 'Mixed notations have been detected. Please use either english notation or european notation.', 'bibleget-io' ) . '<' . $query . '>';
-	} elseif ( strpos( $query, ':' ) ) { // if english notation is detected, translate it to european notation.
+		return __( 'Mixed notations have been detected. Please use either colon notation (Jn 3:16) or comma notation (Jn 3,16).', 'bibleget-io' ) . '<' . $query . '>';
+	} elseif ( strpos( $query, ':' ) ) { // if colon notation is detected, translate it to comma notation.
 		if ( strpos( $query, ',' ) !== -1 ) {
 			$query = str_replace( ',', '.', $query );
 		}

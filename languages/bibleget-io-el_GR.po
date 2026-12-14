@@ -81,7 +81,7 @@ msgstr ""
 "Το πρώτο ερώτημα <%s> στις στοιχειοσειρές <%s> πρέπει να αρχίζει με έναν "
 "έγκυρο δείκτη βιβλίου!"
 
-#. translators: 'commas', 'dots', and 'dashes' refer to the bible citation notation; in some notations(such as english notation) colons are used instead of commas, and commas are used instead of dots
+#. translators: 'commas', 'dots', and 'dashes' refer to the bible citation notation; in some notations(such as colon notation) colons are used instead of commas, and commas are used instead of dots
 #: bibleget-io.php:442
 msgid "There cannot be more commas than there are dots."
 msgstr ""
@@ -99,7 +99,7 @@ msgstr ""
 "Ο δείκτης βιβλίου δεν είναι έγκυρο. Ελέγξτε την τεκμηρίωση για μια λίστα "
 "έγκυρων δεικτών ebook."
 
-#. translators: 'commas', 'dots', and 'dashes' refer to the bible citation notation; in some notations(such as english notation) colons are used instead of commas, and commas are used instead of dots
+#. translators: 'commas', 'dots', and 'dashes' refer to the bible citation notation; in some notations(such as colon notation) colons are used instead of commas, and commas are used instead of dots
 #: bibleget-io.php:446
 msgid ""
 "You cannot use a dot without first using a comma. A dot is a liason between "
@@ -109,7 +109,7 @@ msgstr ""
 "ένα κόμμα. Μια τελεία είναι μια συνεργασία ανάμεσα στους στίχους, οι οποίοι "
 "διαχωρίζονται από το κεφάλαιο με κόμμα."
 
-#. translators: 'commas', 'dots', and 'dashes' refer to the bible citation notation; in some notations(such as english notation) colons are used instead of commas, and commas are used instead of dots
+#. translators: 'commas', 'dots', and 'dashes' refer to the bible citation notation; in some notations(such as colon notation) colons are used instead of commas, and commas are used instead of dots
 #: bibleget-io.php:448
 msgid ""
 "A dot must be preceded and followed by 1 to 3 digits of which the first "
@@ -118,7 +118,7 @@ msgstr ""
 "Μια τελεία πρέπει να προηγείται ακολουθούμενη από 1-3 ψηφία εκ των οποίων το "
 "πρώτο ψηφίο δεν μπορεί να είναι μηδέν."
 
-#. translators: 'commas', 'dots', and 'dashes' refer to the bible citation notation; in some notations(such as english notation) colons are used instead of commas, and commas are used instead of dots
+#. translators: 'commas', 'dots', and 'dashes' refer to the bible citation notation; in some notations(such as colon notation) colons are used instead of commas, and commas are used instead of dots
 #: bibleget-io.php:450
 msgid ""
 "A comma must be preceded and followed by 1 to 3 digits of which the first "
@@ -143,7 +143,7 @@ msgstr ""
 "Αν υπάρχει μια δομή κεφαλαίου-στίχου μετά από μια παύλα, πρέπει επίσης να "
 "υπάρχει μια δομή κεφαλαίου-στίχου που προηγείται της ίδιας παύλας."
 
-#. translators: 'commas', 'dots', and 'dashes' refer to the bible citation notation; in some notations(such as english notation) colons are used instead of commas, and commas are used instead of dots
+#. translators: 'commas', 'dots', and 'dashes' refer to the bible citation notation; in some notations(such as colon notation) colons are used instead of commas, and commas are used instead of dots
 #: bibleget-io.php:454
 msgid ""
 "There are multiple dashes in the query, but there are not enough dots. There "
@@ -177,7 +177,7 @@ msgid ""
 "%4$d>"
 msgstr ""
 
-#. translators: 'commas', 'dots', and 'dashes' refer to the bible citation notation; in some notations(such as english notation) colons are used instead of commas, and commas are used instead of dots
+#. translators: 'commas', 'dots', and 'dashes' refer to the bible citation notation; in some notations(such as colon notation) colons are used instead of commas, and commas are used instead of dots
 #: bibleget-io.php:548
 msgid "You cannot have more than one comma and not have a dash!"
 msgstr ""
@@ -264,11 +264,12 @@ msgstr "Δεν μπορείτε να στείλετε ένα κενό ερώτη
 
 #: bibleget-io.php:927
 msgid ""
-"Mixed notations have been detected. Please use either english notation or "
-"european notation."
+"Mixed notations have been detected. Please use either colon notation (Jn "
+"3:16) or comma notation (Jn 3,16)."
 msgstr ""
-"Μικτές σημειογραφίες έχουν ανιχνευθεί. Παρακαλούμε χρησιμοποιήστε είτε "
-"αγγλική σημειογραφία ή ευρωπαϊκή σημειογραφία."
+"Εντοπίστηκαν μικτές σημειογραφίες. Παρακαλούμε χρησιμοποιήστε είτε τη "
+"σημειογραφία με άνω-κάτω τελεία (Jn 3:16) είτε τη σημειογραφία με κόμμα "
+"(Jn 3,16)."
 
 #: bibleget-io.php:1052
 msgid "BibleGet Server data has been successfully renewed."
