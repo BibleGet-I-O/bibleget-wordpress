@@ -79,7 +79,7 @@ msgid ""
 msgstr ""
 "Prvi upit <%s> u nizu upita <%s> mora početi važećim indikatorom knjige!"
 
-#. translators: 'commas', 'dots', and 'dashes' refer to the bible citation notation; in some notations(such as english notation) colons are used instead of commas, and commas are used instead of dots
+#. translators: 'commas', 'dots', and 'dashes' refer to the bible citation notation; in some notations(such as colon notation) colons are used instead of commas, and commas are used instead of dots
 #: bibleget-io.php:442
 msgid "There cannot be more commas than there are dots."
 msgstr "Ne može biti više zareza nego tačaka."
@@ -96,7 +96,7 @@ msgstr ""
 "Indikator knjige je nevažeći. Potražite važeće indikatore knjige u "
 "dokumentaciji."
 
-#. translators: 'commas', 'dots', and 'dashes' refer to the bible citation notation; in some notations(such as english notation) colons are used instead of commas, and commas are used instead of dots
+#. translators: 'commas', 'dots', and 'dashes' refer to the bible citation notation; in some notations(such as colon notation) colons are used instead of commas, and commas are used instead of dots
 #: bibleget-io.php:446
 msgid ""
 "You cannot use a dot without first using a comma. A dot is a liason between "
@@ -105,7 +105,7 @@ msgstr ""
 "Ne možete koristiti tačku ako pre nje niste koristili zarez. Tačka je veza "
 "između stihova koji su od poglavlja odvojeni zarezom."
 
-#. translators: 'commas', 'dots', and 'dashes' refer to the bible citation notation; in some notations(such as english notation) colons are used instead of commas, and commas are used instead of dots
+#. translators: 'commas', 'dots', and 'dashes' refer to the bible citation notation; in some notations(such as colon notation) colons are used instead of commas, and commas are used instead of dots
 #: bibleget-io.php:448
 msgid ""
 "A dot must be preceded and followed by 1 to 3 digits of which the first "
@@ -114,7 +114,7 @@ msgstr ""
 "Pre i posle tačke mora biti najmanje 1, a najviše 3 cifre od kojih prva "
 "cifra ne može biti nula."
 
-#. translators: 'commas', 'dots', and 'dashes' refer to the bible citation notation; in some notations(such as english notation) colons are used instead of commas, and commas are used instead of dots
+#. translators: 'commas', 'dots', and 'dashes' refer to the bible citation notation; in some notations(such as colon notation) colons are used instead of commas, and commas are used instead of dots
 #: bibleget-io.php:450
 msgid ""
 "A comma must be preceded and followed by 1 to 3 digits of which the first "
@@ -139,7 +139,7 @@ msgstr ""
 "Ako je iza kose crte konstrukcija novi red-stih, pre iste kose crte mora "
 "biti konstrukcija novi red-stih."
 
-#. translators: 'commas', 'dots', and 'dashes' refer to the bible citation notation; in some notations(such as english notation) colons are used instead of commas, and commas are used instead of dots
+#. translators: 'commas', 'dots', and 'dashes' refer to the bible citation notation; in some notations(such as colon notation) colons are used instead of commas, and commas are used instead of dots
 #: bibleget-io.php:454
 msgid ""
 "There are multiple dashes in the query, but there are not enough dots. There "
@@ -177,7 +177,7 @@ msgstr ""
 "Poglavlje u upitu je van okvira: nema poglavlja <%1$d> u knjizi  <%2$s> u "
 "traženoj verziji <%3$s> poslednje raspoloživo poglavlje je  <%4$d>"
 
-#. translators: 'commas', 'dots', and 'dashes' refer to the bible citation notation; in some notations(such as english notation) colons are used instead of commas, and commas are used instead of dots
+#. translators: 'commas', 'dots', and 'dashes' refer to the bible citation notation; in some notations(such as colon notation) colons are used instead of commas, and commas are used instead of dots
 #: bibleget-io.php:548
 msgid "You cannot have more than one comma and not have a dash!"
 msgstr "Ne možete imati više od jednog zareza bez kose crte!"
@@ -259,11 +259,11 @@ msgstr "Ne možete poslati prazan upit."
 
 #: bibleget-io.php:927
 msgid ""
-"Mixed notations have been detected. Please use either english notation or "
-"european notation."
+"Mixed notations have been detected. Please use either colon notation (Jn "
+"3:16) or comma notation (Jn 3,16)."
 msgstr ""
-"Otkriveni su pomešani načini obeležavanja. Koristite ili engleski ili "
-"evropski način obležavanja."
+"Otkriveni su pomešani načini obeležavanja. Koristite ili obeležavanje sa "
+"dvotačkom (Jn 3:16) ili obeležavanje sa zarezom (Jn 3,16)."
 
 #: bibleget-io.php:1052
 msgid "BibleGet Server data has been successfully renewed."

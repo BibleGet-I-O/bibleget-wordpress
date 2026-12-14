@@ -97,7 +97,7 @@ msgstr ""
 "Die erste Abfrage <%s> im Abfrage-String <%s> erfolgt durch eine gültige "
 "Buch-Anzeige!"
 
-#. translators: 'commas', 'dots', and 'dashes' refer to the bible citation notation; in some notations(such as english notation) colons are used instead of commas, and commas are used instead of dots
+#. translators: 'commas', 'dots', and 'dashes' refer to the bible citation notation; in some notations(such as colon notation) colons are used instead of commas, and commas are used instead of dots
 #: bibleget-io.php:442
 msgid "There cannot be more commas than there are dots."
 msgstr "Es kann nicht mehr Kommas als Punkte geben."
@@ -114,7 +114,7 @@ msgstr ""
 "Die Buch-Anzeige ist nicht gültig. Bitte lesen Sie die Dokumentation für "
 "eine Liste der gültigen Buch Indikatoren."
 
-#. translators: 'commas', 'dots', and 'dashes' refer to the bible citation notation; in some notations(such as english notation) colons are used instead of commas, and commas are used instead of dots
+#. translators: 'commas', 'dots', and 'dashes' refer to the bible citation notation; in some notations(such as colon notation) colons are used instead of commas, and commas are used instead of dots
 #: bibleget-io.php:446
 msgid ""
 "You cannot use a dot without first using a comma. A dot is a liason between "
@@ -124,7 +124,7 @@ msgstr ""
 "Ein Punkt ist ein Bindeglied zwischen den Versen, die aus dem Kapitel durch "
 "ein Komma getrennt werden."
 
-#. translators: 'commas', 'dots', and 'dashes' refer to the bible citation notation; in some notations(such as english notation) colons are used instead of commas, and commas are used instead of dots
+#. translators: 'commas', 'dots', and 'dashes' refer to the bible citation notation; in some notations(such as colon notation) colons are used instead of commas, and commas are used instead of dots
 #: bibleget-io.php:448
 msgid ""
 "A dot must be preceded and followed by 1 to 3 digits of which the first "
@@ -133,7 +133,7 @@ msgstr ""
 "Ein Punkt vorausgehen, gefolgt von 1 bis 3 Ziffern, von denen die erste Zahl "
 "nicht Null sein wird."
 
-#. translators: 'commas', 'dots', and 'dashes' refer to the bible citation notation; in some notations(such as english notation) colons are used instead of commas, and commas are used instead of dots
+#. translators: 'commas', 'dots', and 'dashes' refer to the bible citation notation; in some notations(such as colon notation) colons are used instead of commas, and commas are used instead of dots
 #: bibleget-io.php:450
 msgid ""
 "A comma must be preceded and followed by 1 to 3 digits of which the first "
@@ -158,7 +158,7 @@ msgstr ""
 "Wenn ein Kapitel-Vers-Konstrukt nach einem Bindestrich existiert, muss auch "
 "ein Kapitel, Vers-Konstrukt vor dem gleichen Strich sein."
 
-#. translators: 'commas', 'dots', and 'dashes' refer to the bible citation notation; in some notations(such as english notation) colons are used instead of commas, and commas are used instead of dots
+#. translators: 'commas', 'dots', and 'dashes' refer to the bible citation notation; in some notations(such as colon notation) colons are used instead of commas, and commas are used instead of dots
 #: bibleget-io.php:454
 msgid ""
 "There are multiple dashes in the query, but there are not enough dots. There "
@@ -197,7 +197,7 @@ msgstr ""
 "keine Kapitel <%1$d> im Buch <%2$s> in der gewünschten Version <%3$s> das "
 "letzte mögliche Kapitel ist <%4$d>"
 
-#. translators: 'commas', 'dots', and 'dashes' refer to the bible citation notation; in some notations(such as english notation) colons are used instead of commas, and commas are used instead of dots
+#. translators: 'commas', 'dots', and 'dashes' refer to the bible citation notation; in some notations(such as colon notation) colons are used instead of commas, and commas are used instead of dots
 #: bibleget-io.php:548
 msgid "You cannot have more than one comma and not have a dash!"
 msgstr "Sie können nicht mehr als einen Komma und einen Strich haben!"
@@ -282,11 +282,11 @@ msgstr "Sie können eine leere Abfrage nicht senden."
 
 #: bibleget-io.php:927
 msgid ""
-"Mixed notations have been detected. Please use either english notation or "
-"european notation."
+"Mixed notations have been detected. Please use either colon notation (Jn "
+"3:16) or comma notation (Jn 3,16)."
 msgstr ""
 "Gemischte Schreibweisen wurden erkannt. Bitte benutzen Sie entweder die "
-"Englische Notation oder eine andere europäische Notation."
+"Doppelpunkt-Notation (Jn 3:16) oder die Komma-Notation (Jn 3,16)."
 
 #: bibleget-io.php:1052
 msgid "BibleGet Server data has been successfully renewed."
