@@ -304,16 +304,30 @@ class QueryValidator {
 		return true;
 	}
 
-	private function validateMultipleVerseSeparators() {
+	/**
+	 * The form of a query with more than one comma: it must have exactly one dash. Checked for every query,
+	 * also for one whose bounds are left to the API (strip_chapter_marks).
+	 */
+	private function multiple_verse_separators_are_well_formed() {
+		if ( substr_count( $this->currentQuery, ',' ) < 2 ) {
+			return true;
+		}
 		if ( ! strpos( $this->currentQuery, '-' ) ) {
 			$this->errs[] = 'You cannot have more than one comma and not have a dash!';
 			return false;
 		}
-		$parts = explode( '-', $this->currentQuery );
-		if ( count( $parts ) != 2 ) {
+		if ( count( explode( '-', $this->currentQuery ) ) != 2 ) {
 			$this->errs[] = 'You seem to have a malformed querystring, there should be only one dash.';
 			return false;
 		}
+		return true;
+	}
+
+	private function validateMultipleVerseSeparators() {
+		if ( ! $this->multiple_verse_separators_are_well_formed() ) {
+			return false;
+		}
+		$parts = explode( '-', $this->currentQuery );
 		foreach ( $parts as $part ) {
 			$pp = array_map( 'intval', explode( ',', $part ) );
 			foreach ( $this->indexes as $jkey => $jindex ) {
@@ -463,6 +477,10 @@ class QueryValidator {
 					}
 
 					if ( $check_bounds && $this->validateChapterVerseConstructs() === false ) {
+						continue;
+					}
+
+					if ( ! $check_bounds && ! $this->multiple_verse_separators_are_well_formed() ) {
 						continue;
 					}
 				}
