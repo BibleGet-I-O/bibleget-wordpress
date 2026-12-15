@@ -444,8 +444,8 @@ function process_dom_document( $atts, $output, $content = null ) {
 			foreach ( $book_chapter_els as $book_chapter_el ) {
 				$text          = $book_chapter_el->textContent;
 				$original_query = $xpath->query( 'following-sibling::input[@class="originalQuery"]', $book_chapter_el )->item( 0 )->getAttribute( 'value' );
-				// remove book from the original query
-				if ( preg_match( '/^([1-3]{0,1}((\p{L}\p{M}*)+)[1-9][0-9]{0,2})/u', $original_query, $res ) ) {
+				// remove book and chapter from the original query, with a psalm's half and other number (113b(115)).
+				if ( preg_match( '/^([1-3]{0,1}((\p{L}\p{M}*)+)[1-9][0-9]{0,2}[ab]?(\([1-9][0-9]{0,2}[ab]?\))?)/iu', $original_query, $res ) ) {
 					$original_query = str_replace( $res[0], '', $original_query );
 				}
 				/*
