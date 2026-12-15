@@ -304,16 +304,30 @@ class QueryValidator {
 		return true;
 	}
 
-	private function validateMultipleVerseSeparators() {
+	/**
+	 * The form of a query with more than one comma: it must have exactly one dash. Checked for every query,
+	 * also for one whose bounds are left to the API (strip_chapter_marks).
+	 */
+	private function multiple_verse_separators_are_well_formed() {
+		if ( substr_count( $this->currentQuery, ',' ) < 2 ) {
+			return true;
+		}
 		if ( ! strpos( $this->currentQuery, '-' ) ) {
 			$this->errs[] = 'You cannot have more than one comma and not have a dash!';
 			return false;
 		}
-		$parts = explode( '-', $this->currentQuery );
-		if ( count( $parts ) != 2 ) {
+		if ( count( explode( '-', $this->currentQuery ) ) != 2 ) {
 			$this->errs[] = 'You seem to have a malformed querystring, there should be only one dash.';
 			return false;
 		}
+		return true;
+	}
+
+	private function validateMultipleVerseSeparators() {
+		if ( ! $this->multiple_verse_separators_are_well_formed() ) {
+			return false;
+		}
+		$parts = explode( '-', $this->currentQuery );
 		foreach ( $parts as $part ) {
 			$pp = array_map( 'intval', explode( ',', $part ) );
 			foreach ( $this->indexes as $jkey => $jindex ) {
@@ -384,6 +398,23 @@ class QueryValidator {
 		return false;
 	}
 
+	/**
+	 * Takes off the marks a liturgical book may print on a psalm number, so that the rules below see the bare
+	 * number: a half (113B, 9A, 147B) and the other numbering's number in parentheses (115(113B), 113B(115)).
+	 * Only the copy that is validated loses them: the query is sent as written, and the API reads the marks.
+	 * A chapter is the number that starts the query, or that follows a dash, and comes before a comma; in a query
+	 * without commas, every number is a chapter.
+	 *
+	 * @return bool Whether the query carried such a mark.
+	 */
+	private function strip_chapter_marks() {
+		$follows            = strpos( $this->currentQuery, ',' ) === false ? '(?=-|$)' : '(?=,)';
+		$stripped           = preg_replace( '/(^|-)([1-9][0-9]{0,2})[ab]?(?:\([1-9][0-9]{0,2}[ab]?\))?' . $follows . '/i', '$1$2', $this->currentQuery );
+		$marked             = $stripped !== $this->currentQuery;
+		$this->currentQuery = $stripped;
+		return $marked;
+	}
+
 	private function chapterOutOfBounds( $chapters ) {
 		foreach ( $chapters as $zchapter ) {
 			foreach ( $this->indexes as $jkey => $jindex ) {
@@ -420,6 +451,12 @@ class QueryValidator {
 				continue;
 			}
 
+			/*
+			 * A lettered or doubly numbered psalm is checked for its form only: the indexes give each edition's
+			 * own numbering, while the marks may name the other one, so the API checks its bounds.
+			 */
+			$check_bounds = ! $this->strip_chapter_marks();
+
 			if ( self::queryContainsNonConsecutiveVerses( $this->currentQuery ) ) {
 				$rules = array(
 					self::VERSE_SEPARATOR_MUST_BE_PRECEDED_BY_CHAPTER_VERSE_SEPARATOR,
@@ -435,15 +472,19 @@ class QueryValidator {
 					continue;
 				} else {
 					$chapterIndicators = self::getAllChapterIndicators( $this->currentQuery );
-					if ( $this->validateChapterIndicators( $chapterIndicators ) === false ) {
+					if ( $check_bounds && $this->validateChapterIndicators( $chapterIndicators ) === false ) {
 						continue;
 					}
 
-					if ( $this->validateChapterVerseConstructs() === false ) {
+					if ( $check_bounds && $this->validateChapterVerseConstructs() === false ) {
+						continue;
+					}
+
+					if ( ! $check_bounds && ! $this->multiple_verse_separators_are_well_formed() ) {
 						continue;
 					}
 				}
-			} else {
+			} elseif ( $check_bounds ) {
 				$chapters = explode( '-', $this->currentQuery );
 				if ( $this->chapterOutOfBounds( $chapters ) ) {
 					continue;
